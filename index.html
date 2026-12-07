@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>외식산업경영론 기말 서술형 연습</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1>외식산업경영론 서술형 연습</h1>
+        <p class="sub">W9 · W10 · W11 · W12 · W14 + 리딩 · 문제 풀고 바로 채점</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="ghost" id="btnStats">학습 현황</button>
+      <button class="ghost" id="btnSettings">AI 채점 설정</button>
+    </div>
+  </header>
+
+  <nav class="filters" id="filters"></nav>
+
+  <main class="layout">
+    <aside class="list" id="qlist"></aside>
+
+    <section class="card" id="card">
+      <div class="qhead">
+        <div class="tags" id="qtags"></div>
+        <div class="nav">
+          <button class="ghost sm" id="btnPrev">← 이전</button>
+          <span id="qpos" class="muted"></span>
+          <button class="ghost sm" id="btnNext">다음 →</button>
+          <button class="ghost sm" id="btnRandom" title="무작위 문제">🎲</button>
+        </div>
+      </div>
+      <h2 id="qtext"></h2>
+
+      <details class="tip" id="tipBox">
+        <summary>힌트 보기 (채점 포인트)</summary>
+        <div id="qtip"></div>
+      </details>
+
+      <textarea id="answer" placeholder="여기에 답안을 서술형으로 작성하세요. 정의 → 구성요소 → 외식업 적용/예시 → 시사점 순서로 쓰면 좋아요."></textarea>
+      <div class="meta-row">
+        <span id="charCount" class="muted">0자</span>
+        <span class="muted" id="timer">⏱ 00:00</span>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="btnGrade">채점하기</button>
+        <button class="accent" id="btnAI">AI 정밀 채점</button>
+        <button class="ghost" id="btnModel">모범답안 보기</button>
+        <button class="ghost" id="btnClear">지우기</button>
+      </div>
+
+      <div id="result"></div>
+      <div id="aiResult"></div>
+      <div id="modelBox" class="model hidden"></div>
+    </section>
+  </main>
+
+  <!-- 설정 모달 -->
+  <dialog id="dlgSettings">
+    <form method="dialog" class="dlg">
+      <h3>AI 정밀 채점 설정</h3>
+      <p class="muted">기본 채점은 키워드 기반이라 API 키가 없어도 동작합니다. AI 정밀 채점은 본인의 Anthropic API 키를 사용합니다. 키는 <b>이 브라우저에만</b> 저장되고 GitHub에는 올라가지 않습니다.</p>
+      <label>Anthropic API Key
+        <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off">
+      </label>
+      <label>모델
+        <input type="text" id="apiModel" placeholder="claude-sonnet-5-5">
+      </label>
+      <p class="muted small">API 사용료는 키 소유자에게 청구됩니다. 공용 컴퓨터에서는 저장하지 마세요.</p>
+      <div class="actions">
+        <button class="primary" id="saveSettings" value="save">저장</button>
+        <button class="ghost" id="clearKey" value="clear">키 삭제</button>
+        <button class="ghost" value="cancel">닫기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 학습 현황 모달 -->
+  <dialog id="dlgStats">
+    <div class="dlg">
+      <h3>학습 현황</h3>
+      <div id="statsBody"></div>
+      <div class="actions">
+        <button class="ghost" id="resetStats">기록 초기화</button>
+        <button class="ghost" id="closeStats">닫기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="foot muted small">키워드 채점은 수업 채점 포인트 포함 여부를 기준으로 한 <b>참고용 점수</b>입니다. 실제 시험에서는 논리 흐름과 문장 완성도도 함께 평가됩니다.</footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
